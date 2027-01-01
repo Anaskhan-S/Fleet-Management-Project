@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fleet Command</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <b>Fleet Command</b>
+  <a href="#vehicles">Vehicles</a>
+  <a href="#drivers">Drivers</a>
+  <a href="#health">Health check</a>
+  <a href="#register">Register</a>
+</nav>
+<header>
+  <h1>Every vehicle.<br>One yard view.</h1>
+  <p>Track where your fleet is, what needs fuel and which vehicle is due for service.</p>
+  <a class="btn" href="#vehicles">View the fleet</a>
+</header>
+
+<section id="vehicles">
+  <h2>Vehicles</h2>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="cards" aria-live="polite"></div>
+</section>
+
+<section id="drivers">
+  <h2>Drivers</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Name</th><th>Safety score</th><th>Trips this month</th></tr></thead>
+    <tbody>
+      <tr><td>Arun Kumar</td><td>94</td><td>38</td></tr>
+      <tr><td>Priya Sharma</td><td>91</td><td>34</td></tr>
+      <tr><td>Imran Ali</td><td>86</td><td>41</td></tr>
+      <tr><td>Joseph Mathew</td><td>78</td><td>29</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="health">
+  <h2>Is your fleet road-ready?</h2>
+  <button id="check">Run health check</button>
+  <div id="report" aria-live="polite"></div>
+</section>
+
+<section id="register">
+  <h2>Register a vehicle</h2>
+  <form id="form">
+    <label>Number plate<input name="id" required placeholder="TN 00 AB 0000"></label>
+    <label>Type<select name="type"><option>Truck</option><option>Van</option><option>Bus</option><option>Car</option></select></label>
+    <label>Driver<input name="driver" required></label>
+    <label>Fuel level (%)<input name="fuel" type="number" min="0" max="100" required></label>
+    <label>Km until service<input name="service" type="number" min="0" required></label>
+    <label>Location<input name="location" required placeholder="Area or city"></label>
+    <button>Add vehicle</button>
+  </form>
+  <p id="msg" role="status"></p>
+</section>
+<footer>Fleet Command: every vehicle in view, every journey under control.</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

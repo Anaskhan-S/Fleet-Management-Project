@@ -1,0 +1,145 @@
+:root {
+  --green: #39ff14;
+  --black: #000;
+  --card: #151515;
+  --white: #fff;
+  --grey: #b3b3b3;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--black); color: var(--white); font: 16px/1.5 Barlow, sans-serif; }
+
+h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; line-height: 1.05; }
+h1, h2 { color: var(--green); }
+h1 { font-size: clamp(3rem, 12vw, 7rem); }
+h2 { font-size: 2.4rem; margin-bottom: 16px; }
+h3 { font-size: 1.5rem; }
+
+section { max-width: 1100px; margin: auto; padding: 56px 5%; }
+.mute { color: var(--grey); }
+
+nav, footer { background: #0b0b0b; border-block: 1px solid #2a2a2a; }
+nav { display: flex; flex-wrap: wrap; gap: 16px; padding: 14px 5%; }
+nav b { margin-right: auto; color: var(--green); }
+nav a { color: var(--white); text-decoration: none; }
+nav a:hover { color: var(--green); }
+footer { padding: 24px 5%; }
+
+header {
+  min-height: 560px;
+  padding: 64px 5% 40px;
+  background: linear-gradient(90deg, rgba(0,0,0,.94) 25%, rgba(0,0,0,.15) 75%),
+              url("background.svg") right bottom / cover;
+}
+header p { max-width: 52ch; margin: 16px 0 24px; }
+
+button, .btn {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--green);
+  color: var(--black);
+  font: 600 1rem Barlow, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 0 12px #39ff1499;
+}
+
+/* light that sweeps across a button on hover */
+button::after, .btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.75), transparent);
+  pointer-events: none;
+}
+button:hover::after, .btn:hover::after { left: 130%; transition: left .55s; }
+button:hover, .btn:hover { box-shadow: 0 0 0 2px #000, 0 0 0 4px var(--green); }
+button:focus-visible, .btn:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.filters button[aria-pressed="false"] { background: var(--card); color: var(--white); box-shadow: none; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.card {
+  position: relative;
+  padding: 20px;
+  border-top: 3px solid var(--green);
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: 0 0 16px #39ff1440;
+}
+article.card { padding-bottom: 64px; }
+
+.plate {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 2px 10px;
+  border-radius: 5px;
+  background: var(--white);
+  color: var(--black);
+  font: 800 1.2rem 'Barlow Condensed', sans-serif;
+}
+
+/* fuel bar (its colour is set in script.js) */
+.bar { height: 8px; margin: 6px 0; border-radius: 4px; background: var(--black); }
+.bar i { display: block; height: 100%; border-radius: 4px; }
+
+/* edit (pencil) and locate (map) buttons */
+.pen, .loc { position: absolute; right: 12px; padding: 8px; line-height: 0; }
+.pen { top: 12px; }
+.loc { bottom: 12px; }
+
+form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+form.card { grid-template-columns: 1fr; align-content: start; }
+label { display: grid; gap: 4px; font-weight: 600; }
+input, select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--grey);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--white);
+  font: inherit;
+}
+form button { align-self: end; }
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--card); }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--black); }
+#report { margin-top: 16px; }
+
+.mini {
+  width: min(420px, 92vw);
+  margin: auto;
+  padding: 18px;
+  border: 2px solid var(--green);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--white);
+}
+.mini::backdrop { background: rgba(0,0,0,.8); }
+.mini svg { display: block; width: 100%; margin: 10px 0; border-radius: 8px; }
+.mini a { color: var(--green); }
+.mini button { margin-top: 10px; }
+
+/* pieces of the click animation */
+.fx { position: fixed; z-index: 99; pointer-events: none; }
+
+@media (max-width: 700px) {
+  header {
+    min-height: 640px;
+    padding-bottom: 300px;
+    background: linear-gradient(rgba(0,0,0,.9) 45%, rgba(0,0,0,.1)),
+                url("background.svg") 72% bottom / cover;
+  }
+}
